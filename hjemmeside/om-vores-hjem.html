@@ -206,6 +206,11 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--purple); outli
 .facts dd { font-size: 15px; color: var(--text-secondary); }
 .facts dt:nth-last-of-type(1), .facts dd:last-of-type { border-bottom: none; }
 
+/* ─── BILLEDER AF APPEN ─── */
+.app-billeder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.app-billeder img { display: block; width: 100%; height: auto; border-radius: 20px; }
+@media (max-width: 860px) { .app-billeder { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
 /* ─── FUNKTIONER ─── */
 .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .feature { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px 28px 24px; display: flex; flex-direction: column; scroll-margin-top: 90px; }
@@ -425,6 +430,13 @@ tbody tr:last-child > * { border-bottom: none; }
       <p class="eyebrow">Funktioner</p>
       <h2 id="funktioner-titel">Hvad kan Vores Hjem?</h2>
       <p class="section-sub">Alle funktioner er med i samme abonnement, og alle i familien ser det samme, så snart noget bliver ændret.</p>
+
+      <div class="app-billeder">
+        <img src="/images/vores-hjem-app-familiekalender.jpg" alt="Familieappen Vores Hjem på en telefon: fælles familiekalender med månedsoversigt og familiens næste aftaler" width="1200" height="1200" loading="lazy" decoding="async">
+        <img src="/images/vores-hjem-app-madplan.jpg" alt="Familieappen Vores Hjem på en telefon: madplan for hele ugen med aftensmad dag for dag" width="1200" height="1200" loading="lazy" decoding="async">
+        <img src="/images/vores-hjem-app-indkoebsliste.jpg" alt="Familieappen Vores Hjem på en telefon: fælles indkøbsliste, som hele familien kan krydse af" width="1200" height="1200" loading="lazy" decoding="async">
+        <img src="/images/vores-hjem-app-opgaver-point.jpg" alt="Familieappen Vores Hjem på en telefon: børnenes opgaver med point og lommepenge" width="1200" height="1200" loading="lazy" decoding="async">
+      </div>
 
       <div class="features">
         <article class="feature" id="kalender" aria-labelledby="f-kalender">
