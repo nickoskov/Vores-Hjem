@@ -2,6 +2,32 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
+<!-- ══ DIREKTE I BUTIKKEN ══ (Nicko 29. dec. 2026: færre klik fra opslag og annoncer)
+     En telefon sendes med det samme videre: iPhone og iPad til App Store, Android til Google Play.
+     En computer ser siden her med QR-koden. Robotter og besøg fra en søgemaskine ser også siden,
+     så Google viser det samme, som de besøgende får. Besøg og tryk tælles som før (sted: direkte).
+     Skal siden ses på en telefon: /hent/?vis=1 -->
+<script>
+(function () {
+  try {
+    if (window.self !== window.top || /[?&]vis=1/.test(location.search)) return;
+    var ua = navigator.userAgent || '', fra = document.referrer || '';
+    if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|pagespeed|inspectiontool/i.test(ua)) return;
+    if (/^https?:\/\/([^\/]*\.)?(google|bing|duckduckgo|ecosia|yahoo)\.|^android-app:\/\/com\.google\.android\.googlequicksearchbox/i.test(fra)) return;
+    var butik = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'appstore' : /Android/i.test(ua) ? 'googleplay' : '';
+    if (!butik) return;
+    var ansat = false; try { ansat = localStorage.getItem('vh-ansat') === '1'; } catch (e) {}
+    if (!ansat && !window.__vhTalt && /(^|\.)voreshjem\.dk$/.test(location.hostname) && navigator.sendBeacon) {
+      window.__vhTalt = true; /* hentknap.js skal ikke tælle det samme besøg igen */
+      var send = function (d) { navigator.sendBeacon('https://backend.voreshjem.dk/t', new Blob([JSON.stringify(d)], { type: 'text/plain' })); };
+      send({ u: location.href, r: fra, nf: 0 });
+      send({ k: 'klik', u: location.href, sted: 'direkte', butik: butik });
+    }
+    location.replace(butik === 'appstore' ? 'https://apps.apple.com/dk/app/vores-hjem/id6758346281'
+      : 'https://play.google.com/store/apps/details?id=com.voreshjem.app&referrer=utm_source%3Dwebsite');
+  } catch (e) {}
+})();
+</script>
 <link rel="canonical" href="https://www.voreshjem.dk/hent/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hent Vores Hjem i App Store og Google Play">
