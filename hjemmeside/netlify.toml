@@ -1545,6 +1545,18 @@ force = false
   [redirects.headers]
 
 [[redirects]]
+from = "/hent/googleplay"
+to = "https://play.google.com/store/apps/details?id=com.voreshjem.app"
+status = 302
+force = false
+
+[[redirects]]
+from = "/hent/appstore"
+to = "https://apps.apple.com/dk/app/vores-hjem/id6758346281"
+status = 302
+force = false
+
+[[redirects]]
 from = "/hent"
 to = "/hent/"
 status = 301
