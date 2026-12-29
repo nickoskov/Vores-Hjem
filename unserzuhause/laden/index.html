@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<!-- DIREKTE I BUTIKKEN, tysk (Nicko 29. dec. 2026): linket til opslag og annoncer, www.unserzuhauseapp.de/laden
+     iPhone og iPad sendes til den tyske App Store, Android til den tyske Google Play, og en computer til
+     download-siden med QR-koden. Adresserne er de samme som i backend/netlify/lib/side.js (profil de, butik).
+     Besøg og tryk tælles i den tyske database (sted: direkte). Robotter ser siden her, så opslag får billede og tekst.
+     Skal siden ses på en telefon: /laden/?vis=1 -->
+<script>
+(function () {
+  try {
+    if (window.self !== window.top || /[?&]vis=1/.test(location.search)) return;
+    var ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|pagespeed|inspectiontool/i.test(ua)) return;
+    var butik = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'appstore' : /Android/i.test(ua) ? 'googleplay' : '';
+    var ansat = false; try { ansat = localStorage.getItem('vh-ansat') === '1'; } catch (e) {}
+    if (!ansat && /(^|\.)unserzuhauseapp\.de$/.test(location.hostname) && navigator.sendBeacon) {
+      var send = function (d) { navigator.sendBeacon('https://backend.unserzuhauseapp.de/t', new Blob([JSON.stringify(d)], { type: 'text/plain' })); };
+      send({ u: location.href, r: document.referrer || '', nf: 0 });
+      if (butik) send({ k: 'klik', u: location.href, sted: 'direkte', butik: butik });
+    }
+    location.replace(butik === 'appstore' ? 'https://apps.apple.com/de/app/unser-zuhause/id6771931999'
+      : butik === 'googleplay' ? 'https://play.google.com/store/apps/details?id=com.unserzuhause.app&hl=de&gl=DE&referrer=utm_source%3Dwebsite'
+      : 'https://download.unserzuhauseapp.de/');
+  } catch (e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Unser Zuhause laden: App Store und Google Play</title>
+<meta name="description" content="Lade Unser Zuhause für iPhone oder Android. 14 Tage kostenlos testen, danach 3,99 € im Monat für die ganze Familie.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unser Zuhause">
+<meta property="og:url" content="https://www.unserzuhauseapp.de/laden/">
+<meta property="og:title" content="Unser Zuhause, die App für die ganze Familie">
+<meta property="og:description" content="Kalender, Essensplan, Einkauf und Aufgaben in einer App. 14 Tage kostenlos testen.">
+<meta property="og:image" content="https://download.unserzuhauseapp.de/og-billede.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12101F;background:#fff}
+main{padding:32px 24px;max-width:420px}img{width:120px;height:auto}h1{font-size:26px;margin:20px 0 8px}p{margin:0 0 24px;line-height:1.5;color:#4b4860}
+a{display:block;margin:0 0 12px;padding:16px;border-radius:12px;background:#12101F;color:#fff;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<img src="/images/logo-150.webp" alt="Unser Zuhause" width="150" height="119">
+<h1>Unser Zuhause laden</h1>
+<p>14 Tage kostenlos testen, danach 3,99 € im Monat für die ganze Familie.</p>
+<a href="https://apps.apple.com/de/app/unser-zuhause/id6771931999">Laden im App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.unserzuhause.app&amp;hl=de&amp;gl=DE&amp;referrer=utm_source%3Dwebsite">Jetzt bei Google Play</a>
+</main>
+</body>
+</html>
